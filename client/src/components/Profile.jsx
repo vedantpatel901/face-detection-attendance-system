@@ -278,7 +278,7 @@ const Profile = () => {
             onChange={(e) => setActiveTab(e.target.value)}
           >
             <option value="profile">Profile Information</option>
-            <option value="face">Face Recognition</option>
+            <option value="face">Face Detection</option>
             <option value="security">Security Settings</option>
           </select>
         </div>
@@ -305,7 +305,7 @@ const Profile = () => {
                 } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center`}
               >
                 <CameraIcon className="h-5 w-5 mr-2" />
-                Face Recognition
+                Face Detection
               </button>
               <button
                 onClick={() => setActiveTab('security')}
@@ -503,7 +503,7 @@ const Profile = () => {
                 <div className="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
                   <dt className="text-sm font-medium text-gray-500 flex items-center">
                     <CameraIcon className="h-5 w-5 mr-2 text-gray-400" />
-                    Face recognition
+                    Face Detection
                   </dt>
                   <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                     {faceData.length > 0 ? (
@@ -525,11 +525,11 @@ const Profile = () => {
         </div>
       )}
       
-      {/* Face Recognition Tab */}
+      {/* Face Detection Tab */}
       {activeTab === 'face' && (
         <div className="bg-white shadow overflow-hidden sm:rounded-lg">
           <div className="px-4 py-5 sm:px-6">
-            <h3 className="text-lg leading-6 font-medium text-gray-900">Face Recognition Data</h3>
+            <h3 className="text-lg leading-6 font-medium text-gray-900">Face Detection Data</h3>
             <p className="mt-1 max-w-2xl text-sm text-gray-500">Register your face for contactless attendance</p>
           </div>
           <div className="border-t border-gray-200 px-4 py-5 sm:p-6">

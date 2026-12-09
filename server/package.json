@@ -1,7 +1,7 @@
 {
-  "name": "server",
+  "name": "face-detection-based-attendance-management-server",
   "version": "1.0.0",
-  "description": "Face Detection Attendance System API",
+  "description": "Face Detection-Based Attendance Management System API",
   "main": "index.js",
   "type": "module",
   "scripts": {

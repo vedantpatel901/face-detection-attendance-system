@@ -33,7 +33,7 @@ app.use('/api/departments', departmentRoutes);
 
 // Root route
 app.get('/', (req, res) => {
-  res.send('Face Detection Attendance System API is running');
+  res.send('Face Detection-Based Attendance Management System API is running');
 });
 
 // Start the API only after MongoDB is available. Otherwise requests reach

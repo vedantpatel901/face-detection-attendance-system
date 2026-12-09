@@ -490,7 +490,7 @@ const AttendanceCapture = () => {
                   No Attendance Recorded Today
                 </h3>
                 <p className="mt-1 text-gray-500 max-w-sm mx-auto">
-                  Mark your attendance using facial recognition to keep track of your check-in and check-out times.
+                  Mark your attendance using face detection to keep track of your check-in and check-out times.
                 </p>
                 <div className="mt-6 flex justify-center space-x-4">
                   <button

@@ -236,15 +236,15 @@ const Login = () => {
       <div className="relative hidden w-0 flex-1 lg:block">
         <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-indigo-600 to-purple-800"></div>
         <div className="absolute inset-0 flex flex-col items-center justify-center p-12">
-          <h1 className="text-4xl font-bold text-white text-center mb-6">Face Recognition Attendance System</h1>
+          <h1 className="text-4xl font-bold text-white text-center mb-6">Face Detection-Based Attendance Management System</h1>
           <p className="text-white text-lg text-center max-w-md opacity-90">
-            A modern, secure way to track attendance using facial recognition technology
+            A modern, secure way to track attendance using face detection technology
           </p>
           <div className="mt-8 flex items-center justify-center">
             <div className="grid grid-cols-3 gap-4">
               <div className="bg-white/20 backdrop-blur-sm p-6 rounded-lg shadow-lg">
-                <h3 className="text-white font-semibold mb-2">Facial Recognition</h3>
-                <p className="text-white/80 text-sm">Advanced AI to verify identity</p>
+                <h3 className="text-white font-semibold mb-2">Face Detection</h3>
+                <p className="text-white/80 text-sm">Detect a face when marking attendance</p>
               </div>
               <div className="bg-white/20 backdrop-blur-sm p-6 rounded-lg shadow-lg">
                 <h3 className="text-white font-semibold mb-2">Easy Check-in</h3>

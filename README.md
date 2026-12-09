@@ -1,4 +1,4 @@
-# Face Attendance Management System
+# Face Detection-Based Attendance Management System
 
 A MERN-based attendance management application with separate user and administrator interfaces. The current user-facing attendance flow uses browser-based face detection (TensorFlow.js + BlazeFace), captures an attendance image, and stores it through ImageKit.
 
