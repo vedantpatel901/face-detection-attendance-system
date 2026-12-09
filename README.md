@@ -2,7 +2,9 @@
 
 A MERN-based attendance management application with separate user and administrator interfaces. The current user-facing attendance flow uses browser-based face detection (TensorFlow.js + BlazeFace), captures an attendance image, and stores it through ImageKit.
 
-> **Important implementation note:** In the current `master` branch, BlazeFace detects the presence and location of a face in the browser. The backend receives a client-supplied confidence value and image, then records attendance. There is no server-side facial identity matching or liveness detection in this implementation. Do not describe this version as biometric identity verification or claim a recognition-accuracy percentage.
+Face detection runs in the browser; the server trusts the confidence value sent by the client, so it is a demo-level check, not secure identity verification.
+
+> **Important implementation note:** In the current `master` branch, BlazeFace detects the presence and location of a face in the browser. The backend records the client-supplied confidence value and image. There is no server-side facial identity matching or liveness detection in this implementation. Do not claim a face-detection accuracy percentage.
 
 ## Applications
 
@@ -16,6 +18,8 @@ A MERN-based attendance management application with separate user and administra
 
 ### User application
 - Register and log in using email and password.
+- Public registration is limited to student and faculty roles; admin accounts cannot be created through registration.
+- The user app accepts only student and faculty accounts; admin accounts must use the admin app.
 - JWT-based authenticated routes.
 - Capture a webcam image for check-in and check-out.
 - Detect faces in the browser using TensorFlow.js and BlazeFace.
@@ -82,7 +86,7 @@ Route -> auth/admin middleware -> route handler
 JSON response -> React state -> UI
 ```
 
-The face-detection model runs in the user's browser. The current backend attendance route does not independently run a face-recognition model.
+The face-detection model runs in the user's browser. The current backend attendance route does not independently verify facial identity.
 
 ## Repository structure
 
@@ -138,7 +142,7 @@ Fill in the values in `server/.env`, then run:
 npm run dev
 ```
 
-The frontend Axios configuration currently targets `http://localhost:4000`. Therefore, set `PORT=4000` in the backend environment for the current local configuration.
+The frontends read their API base URL from `VITE_API_URL`, which defaults to `http://localhost:4000`. Set the backend `PORT=4000` for this local default to work.
 
 ### 3. Start the user frontend
 
@@ -177,6 +181,8 @@ Create `server/.env` using `server/.env.example`.
 
 Never commit real credentials or production secrets.
 
+Each frontend has a `.env.example` for local setup. Copy it to `.env.local` in that frontend folder and set `VITE_API_URL` to the API server's base URL. For deployment, configure `VITE_API_URL` in the frontend hosting provider to the deployed API URL; do not use `localhost` there. Vite embeds this value into the frontend build, so rebuild/redeploy after changing it. This variable is public and must not contain secrets.
+
 ## API routes
 
 The API is mounted directly under these prefixes:
@@ -194,16 +200,14 @@ Swagger/OpenAPI is **not currently configured** in the `master` branch. Use the 
 
 These are important before using the application with real people or deploying it publicly:
 
-1. **Face identity is not verified.** Browser-side BlazeFace detects a face; it does not establish whose face it is. The backend trusts the confidence value sent by the browser.
-2. **Registration role must be secured.** The registration endpoint currently accepts a `role` value from the request body. A public user must never be allowed to register as an administrator. Assign the default role on the server and restrict role changes to authorized administrators.
-3. **Frontend API URLs are hard-coded.** User and admin authentication contexts currently point Axios to `http://localhost:4000`. Use environment-based API URLs for deployment.
-4. **Attendance response contract needs alignment.** The backend `GET /api/attendance/me` returns an object containing `records` and `pagination`; the attendance-capture component currently reads the response as an array. This can prevent the current attendance state from loading correctly.
-5. **Attendance input validation needs strengthening.** The backend should validate the attendance type, image payload, confidence range and date inputs rather than trusting browser values.
-6. **Duplicate attendance protection needs a database-level guarantee.** Concurrent check-in requests can race unless a unique user/day constraint or equivalent atomic operation is used.
-7. **Time-zone behavior needs review.** The current attendance date calculation uses the server's local time zone. Production behavior should use an explicitly chosen organization time zone.
-8. **Token storage uses localStorage.** This has XSS exposure; review the authentication design and consider secure, HttpOnly cookie-based sessions where appropriate.
-9. **Automated tests are not configured.** The backend test script is a placeholder. The repository should add API and edge-case tests before claiming test coverage.
-10. **No Swagger route exists in this branch.** API documentation should be generated from the actual routes and request/response contracts.
+1. **Face identity is not verified.** Browser-side BlazeFace detects a face; it does not establish whose face it is or check for liveness.
+2. **Attendance input validation needs strengthening.** The backend should validate the attendance type, image payload, confidence range and date inputs rather than trusting browser values.
+3. **Duplicate attendance protection needs a database-level guarantee.** Concurrent check-in requests can race unless a unique user/day constraint or equivalent atomic operation is used.
+4. **Time-zone behavior needs review.** The current attendance date calculation uses the server's local time zone. Production behavior should use an explicitly chosen organization time zone.
+5. **Token storage uses localStorage.** This has XSS exposure; review the authentication design and consider secure, HttpOnly cookie-based sessions where appropriate.
+6. **Automated tests are not configured.** The backend test script is a placeholder. The repository should add API and edge-case tests before claiming test coverage.
+7. **No Swagger route exists in this branch.** API documentation should be generated from the actual routes and request/response contracts.
+8. Users register without a department; the default 10:00 late cutoff is used.
 
 ## Testing and build commands
 

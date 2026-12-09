@@ -427,7 +427,7 @@ const Register = () => {
       <div className="relative hidden w-0 flex-1 lg:block">
         <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-indigo-600 to-purple-800"></div>
         <div className="absolute inset-0 flex flex-col items-center justify-center p-12">
-          <h1 className="text-4xl font-bold text-white text-center mb-6">Face Recognition Attendance System</h1>
+          <h1 className="text-4xl font-bold text-white text-center mb-6">Face Detection Attendance System</h1>
           <p className="text-white text-lg text-center max-w-md opacity-90">
             Join our platform and experience the future of attendance tracking
           </p>
@@ -440,7 +440,7 @@ const Register = () => {
               </li>
               <li className="flex items-start">
                 <CheckCircleIcon className="h-5 w-5 text-green-400 mr-2 mt-0.5 flex-shrink-0" />
-                <span className="text-white">Secure facial recognition technology</span>
+                <span className="text-white">Secure facial detection technology</span>
               </li>
               <li className="flex items-start">
                 <CheckCircleIcon className="h-5 w-5 text-green-400 mr-2 mt-0.5 flex-shrink-0" />

@@ -3,6 +3,7 @@ import axios from 'axios'
 import { jwtDecode } from 'jwt-decode'
 
 const AuthContext = createContext()
+const clientRoles = ['student', 'faculty']
 
 export const useAuth = () => useContext(AuthContext)
 
@@ -12,7 +13,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true)
   
   // Set up axios defaults
-  axios.defaults.baseURL = 'http://localhost:4000'
+  axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'http://localhost:4000'
   
   useEffect(() => {
     const initAuth = async () => {
@@ -23,7 +24,14 @@ export const AuthProvider = ({ children }) => {
           
           // Fetch current user data
           const response = await axios.get('/api/auth/me')
-          setCurrentUser(response.data)
+          if (clientRoles.includes(response.data.role)) {
+            setCurrentUser(response.data)
+          } else {
+            localStorage.removeItem('token')
+            setToken(null)
+            setCurrentUser(null)
+            delete axios.defaults.headers.common['Authorization']
+          }
         }
       } catch (error) {
         console.error('Authentication error:', error)
@@ -44,6 +52,14 @@ export const AuthProvider = ({ children }) => {
     try {
       const response = await axios.post('/api/auth/login', { email, password })
       const { token: newToken, user } = response.data
+
+      if (!clientRoles.includes(user.role)) {
+        localStorage.removeItem('token')
+        setToken(null)
+        setCurrentUser(null)
+        delete axios.defaults.headers.common['Authorization']
+        throw 'This account cannot sign in to the student/faculty app. Use the admin app instead.'
+      }
       
       localStorage.setItem('token', newToken)
       setToken(newToken)
@@ -53,7 +69,7 @@ export const AuthProvider = ({ children }) => {
       
       return user
     } catch (error) {
-      throw error.response?.data?.message || 'Login failed'
+      throw error.response?.data?.message || error.message || error || 'Login failed'
     }
   }
   
@@ -62,6 +78,10 @@ export const AuthProvider = ({ children }) => {
     try {
       const response = await axios.post('/api/auth/register', userData)
       const { token: newToken, user } = response.data
+
+      if (!clientRoles.includes(user.role)) {
+        throw 'Registration is only available for student and faculty accounts.'
+      }
       
       localStorage.setItem('token', newToken)
       setToken(newToken)
@@ -71,7 +91,7 @@ export const AuthProvider = ({ children }) => {
       
       return user
     } catch (error) {
-      throw error.response?.data?.message || 'Registration failed'
+      throw error.response?.data?.message || error.message || error || 'Registration failed'
     }
   }
   
@@ -102,7 +122,7 @@ export const AuthProvider = ({ children }) => {
     register,
     logout,
     isTokenExpired,
-    isAuthenticated: !!token && !isTokenExpired()
+    isAuthenticated: !!token && !isTokenExpired() && clientRoles.includes(currentUser?.role)
   }
   
   return (

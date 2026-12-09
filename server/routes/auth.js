@@ -11,6 +11,11 @@ const router = express.Router();
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, role, departmentId, registrationId } = req.body;
+    const registrationRole = role || 'student';
+
+    if (!['student', 'faculty'].includes(registrationRole)) {
+      return res.status(400).json({ message: 'Registration role must be student or faculty' });
+    }
 
     // Check if user already exists
     let user = await User.findOne({ email });
@@ -23,7 +28,7 @@ router.post('/register', async (req, res) => {
       name,
       email,
       password,
-      role: role || 'student',
+      role: registrationRole,
       department: departmentId,
       registrationId
     });

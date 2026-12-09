@@ -17,7 +17,7 @@ const createDateRange = (startDate, endDate) => {
 };
 
 // @route   POST api/attendance/mark
-// @desc    Mark attendance with face recognition
+// @desc  Record attendance after browser-side face detection
 // @access  Private
 router.post('/mark', auth, async (req, res) => {
   try {
@@ -543,7 +543,7 @@ router.delete('/:id', adminAuth, async (req, res) => {
       return res.status(404).json({ message: 'Attendance record not found' });
     }
     
-    await attendance.remove();
+    await attendance.deleteOne();
     
     res.json({ message: 'Attendance record deleted successfully' });
   } catch (error) {
